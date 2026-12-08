@@ -16,7 +16,7 @@ export default function Blogs() {
         setError(null)
 
         const res = await fetch(
-          `https://dev.to/api/articles?username=${DEVTO_USERNAME}&per_page=100`
+          `https://dev.to/api/articles?username=${DEVTO_USERNAME}&per_page=100&page=1`
         )
         if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
 
