@@ -94,10 +94,10 @@ const PERSONAL_PROJECTS_DATA = [
     name: "Handwritten Digit Recognition",
     description:
       "Developed a digit-classification pipeline that converts handwritten images into predicted numeric labels using machine-learning techniques.",
-    knowMoreUrl: "",
+    knowMoreUrl: "/blogs/5214965",
     sourceUrl: "https://colab.research.google.com/drive/1Od7bE86d6Dvu_PHQk19jOgAuPnN6d8O9?usp=sharing",
     sourceLabel: "Google Colab",
-    viewUrl: "/blogs/5214965",
+    viewUrl: "",
     tags: ["Machine Learning", "Image Recognition"],
   },
   {
