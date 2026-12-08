@@ -1,5 +1,7 @@
 import { ChevronDown } from "lucide-react"
 
+const EXPERIENCE_ACCENTS = ["#818cf8", "#fbbf24", "#c084fc", "#34d399"]
+
 export default function WorkExperience({ experiences }) {
   return (
     <section id="experience" className="border-t border-border py-14 sm:py-16">
@@ -15,24 +17,47 @@ export default function WorkExperience({ experiences }) {
 
         <div className="reveal space-y-3">
           {experiences.map((experience, index) => {
+            const accent = EXPERIENCE_ACCENTS[index % EXPERIENCE_ACCENTS.length]
+
             return (
               <article
                 key={experience.id}
-                className="overflow-hidden rounded-2xl border border-accent/40 bg-card/50 transition-colors"
+                className="overflow-hidden rounded-2xl border bg-card/60 transition-colors duration-300"
+                style={{
+                  borderColor: `${accent}55`,
+                  background: `linear-gradient(135deg, ${accent}14, var(--color-card) 58%)`,
+                }}
               >
-                <div className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
-                  <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-bg font-mono text-xs text-accent sm:flex">
+                <div
+                  className="flex items-center gap-3 border-b p-4 sm:gap-4 sm:p-5"
+                  style={{ borderColor: `${accent}30` }}
+                >
+                  <span
+                    className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border font-mono text-xs sm:flex"
+                    style={{
+                      color: accent,
+                      backgroundColor: `${accent}12`,
+                      borderColor: `${accent}35`,
+                    }}
+                  >
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-sm font-semibold leading-snug text-text sm:text-base">
                       {experience.company}
                     </span>
-                    <span className="mt-0.5 block text-xs text-muted sm:text-sm">
+                    <span className="mt-0.5 block text-xs sm:text-sm" style={{ color: accent }}>
                       {experience.role}
                     </span>
                   </span>
-                  <span className="shrink-0 rounded-full border border-border bg-bg/70 px-2.5 py-1 font-mono text-[9px] text-muted sm:px-3 sm:text-[10px]">
+                  <span
+                    className="shrink-0 rounded-full border px-2.5 py-1 font-mono text-[9px] sm:px-3 sm:text-[10px]"
+                    style={{
+                      color: accent,
+                      backgroundColor: `${accent}0d`,
+                      borderColor: `${accent}30`,
+                    }}
+                  >
                     {experience.period}
                   </span>
                 </div>
@@ -47,19 +72,26 @@ export default function WorkExperience({ experiences }) {
                       {experience.projects.map((project) => (
                         <details
                           key={project.name}
-                          className="group rounded-xl border border-border/70 bg-bg/40"
+                          className="group rounded-xl border bg-bg/30 transition-colors"
+                          style={{ borderColor: `${accent}28` }}
                         >
-                          <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-3 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-4">
+                          <summary
+                            className="flex cursor-pointer list-none items-center gap-3 px-3 py-3 outline-none transition-colors hover:bg-surface/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-4"
+                          >
                             <span className="min-w-0 flex-1 font-display text-xs font-medium leading-relaxed text-text sm:text-sm">
                               {project.name}
                             </span>
                             <ChevronDown
                               size={15}
                               aria-hidden="true"
-                              className="shrink-0 text-muted transition-transform group-open:rotate-180"
+                              className="shrink-0 transition-transform group-open:rotate-180"
+                              style={{ color: accent }}
                             />
                           </summary>
-                          <div className="border-t border-border/60 px-3 pb-3 pt-3 sm:px-4">
+                          <div
+                            className="border-t px-3 pb-3 pt-3 sm:px-4"
+                            style={{ borderColor: `${accent}28` }}
+                          >
                             <p className="text-xs leading-relaxed text-muted sm:text-sm">
                               {project.description}
                             </p>
@@ -67,7 +99,12 @@ export default function WorkExperience({ experiences }) {
                               {project.tags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className="rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[9px] text-muted sm:text-[10px]"
+                                  className="rounded-full border px-2.5 py-1 font-mono text-[9px] sm:text-[10px]"
+                                  style={{
+                                    color: accent,
+                                    backgroundColor: `${accent}0d`,
+                                    borderColor: `${accent}30`,
+                                  }}
                                 >
                                   {tag}
                                 </span>
