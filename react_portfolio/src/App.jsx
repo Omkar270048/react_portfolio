@@ -97,7 +97,7 @@ const PERSONAL_PROJECTS_DATA = [
     knowMoreUrl: "",
     sourceUrl: "https://colab.research.google.com/drive/1Od7bE86d6Dvu_PHQk19jOgAuPnN6d8O9?usp=sharing",
     sourceLabel: "Google Colab",
-    viewUrl: "",
+    viewUrl: "/blogs/5214965",
     tags: ["Machine Learning", "Image Recognition"],
   },
   {
