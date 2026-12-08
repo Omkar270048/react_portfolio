@@ -39,7 +39,7 @@ const SKILL_CATEGORIES = [
     label: "Vision & AI",
     Icon: Brain,
     color: "#c084fc",
-    skills: ["OpenCV", "LLM APIs (Gemini, OpenAI)", "Image Processing", "Structured JSON Validation"],
+    skills: ["OpenCV", "LLM / RAG", "Image Processing", "Numpy", "Pandas", "Matplot",  "Data analysis"],
   },
   {
     id: "security",
@@ -51,7 +51,7 @@ const SKILL_CATEGORIES = [
   },
   {
     id: "devops",
-    title: "DevOps & Tooling",
+    title: "DevOps",
     label: "DevOps & Tools",
     Icon: GitBranch,
     color: "#22d3ee",
